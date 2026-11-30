@@ -80,11 +80,6 @@ spec:
               memory: 256Mi
             limits:
               memory: 512Mi
-          volumeMounts:
-            - name: prisma
-              mountPath: /app/prisma
-            - name: uploads
-              mountPath: /app/uploads
         - name: frontend
           image: zimengxiong/excalidash-frontend:0.7.0
           env:
@@ -102,8 +97,3 @@ spec:
               memory: 64Mi
             limits:
               memory: 64Mi
-      volumes:
-        - name: prisma
-          emptyDir: {}
-        - name: uploads
-          emptyDir: {}
