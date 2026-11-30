@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: excalidash
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    spec:
+      initContainers:
+        - name: db-init
+          image: postgres:17.12
+          env:
+            - name: PGHOST
+              value: postgres.postgres.svc
+            - name: PGUSER
+              value: postgres
+            - name: PGDATABASE
+              value: postgres
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: excalidash
+                  key: pgpassword
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              until pg_isready; do sleep 2; done
+              if psql -tAc "SELECT 1 FROM pg_database WHERE datname='excalidash'" | grep -q 1; then
+                echo "database excalidash already exists"
+              else
+                createdb excalidash
+                echo "database excalidash created"
+              fi
+      containers:
+        - name: backend
+          image: zimengxiong/excalidash-backend:0.7.0
+          env:
+            - name: DATABASE_PROVIDER
+              value: postgresql
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: excalidash
+                  key: DATABASE_URL
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: excalidash
+                  key: JWT_SECRET
+            - name: CSRF_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: excalidash
+                  key: CSRF_SECRET
+            - name: PORT
+              value: "8000"
+            - name: NODE_ENV
+              value: production
+            - name: AUTH_MODE
+              value: local
+            - name: FRONTEND_URL
+              value: https://draw.zasda.id
+            - name: TRUST_PROXY
+              value: "2"
+            - name: UPDATE_CHECK_OUTBOUND
+              value: "false"
+          ports:
+            - name: backend
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: backend
+          resources:
+            requests:
+              memory: 512Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: prisma
+              mountPath: /app/prisma
+            - name: uploads
+              mountPath: /app/uploads
+        - name: frontend
+          image: zimengxiong/excalidash-frontend:0.7.0
+          env:
+            - name: BACKEND_URL
+              value: 127.0.0.1:8000
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              memory: 64Mi
+            limits:
+              memory: 64Mi
+      volumes:
+        - name: prisma
+          emptyDir: {}
+        - name: uploads
+          emptyDir: {}
