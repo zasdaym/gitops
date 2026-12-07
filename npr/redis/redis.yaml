@@ -29,7 +29,7 @@ spec:
         app: redis
     spec:
       containers:
-      - image: redis:8.10.3
+      - image: redis:8.12.1
         name: redis
         resources:
           requests:

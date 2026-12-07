@@ -1,7 +1,7 @@
 namespace: argocd
 resources:
   - namespace.yaml
-  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.1/manifests/install.yaml
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.4/manifests/install.yaml
   - applicationset.yaml
   - project.yaml
   - httproute.yaml

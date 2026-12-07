@@ -37,7 +37,7 @@ spec:
               fi
       containers:
         - name: scopeweaver
-          image: ghcr.io/cskwork/scopeweaver:v0.9.4
+          image: ghcr.io/cskwork/scopeweaver:v0.9.6
           args:
             - -addr
             - :8787
