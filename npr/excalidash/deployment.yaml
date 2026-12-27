@@ -37,7 +37,7 @@ spec:
               fi
       containers:
         - name: backend
-          image: zimengxiong/excalidash-backend:0.7.0
+          image: zimengxiong/excalidash-backend:0.8.0
           env:
             - name: DATABASE_PROVIDER
               value: postgresql
@@ -81,7 +81,7 @@ spec:
             limits:
               memory: 512Mi
         - name: frontend
-          image: zimengxiong/excalidash-frontend:0.7.0
+          image: zimengxiong/excalidash-frontend:0.8.0
           env:
             - name: BACKEND_URL
               value: 127.0.0.1:8000
