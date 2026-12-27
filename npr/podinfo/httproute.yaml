@@ -8,6 +8,10 @@ spec:
       kind: Gateway
       name: http
       namespace: nginx-gateway
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: http
+      namespace: traefik
   hostnames:
     - podinfo.zasda.id
   rules:

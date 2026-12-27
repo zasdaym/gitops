@@ -17,3 +17,10 @@ patches:
       - op: add
         path: /metadata/annotations/argocd.argoproj.io~1sync-options
         value: ServerSideApply=true
+  - target:
+      kind: CustomResourceDefinition
+      name: .*\.gateway\.networking\.k8s\.io
+    patch: |-
+      - op: add
+        path: /metadata/annotations/argocd.argoproj.io~1sync-options
+        value: ServerSideApply=true,Prune=false,Delete=false

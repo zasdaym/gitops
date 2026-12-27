@@ -1,0 +1,39 @@
+providers:
+  kubernetesCRD:
+    safeNaming: true
+  kubernetesGateway:
+    enabled: true
+  kubernetesIngress:
+    enabled: false
+gateway:
+  name: http
+  listeners:
+    web:
+      port: 8000
+      protocol: HTTP
+      namespacePolicy:
+        from: All
+    websecure:
+      port: 8443
+      protocol: HTTPS
+      mode: Terminate
+      namespacePolicy:
+        from: All
+      certificateRefs:
+        - kind: Secret
+          name: zasda-id-tls
+ingressClass:
+  enabled: false
+global:
+  aliasHeadersStrategy: delete
+  checkNewVersion: false
+  sendAnonymousUsage: false
+service:
+  spec:
+    type: ClusterIP
+resources:
+  requests:
+    cpu: 10m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
