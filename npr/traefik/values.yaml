@@ -30,7 +30,7 @@ global:
   sendAnonymousUsage: false
 service:
   spec:
-    type: ClusterIP
+    type: LoadBalancer
 resources:
   requests:
     cpu: 10m
