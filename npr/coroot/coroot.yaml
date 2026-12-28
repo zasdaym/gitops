@@ -41,7 +41,8 @@ spec:
         cpu: 10m
         memory: 128Mi
       limits:
-        memory: 512Mi
+        cpu: 500m
+        memory: 1Gi
   clusterAgent:
     image:
       name: ghcr.io/coroot/coroot-cluster-agent:1.12.0
