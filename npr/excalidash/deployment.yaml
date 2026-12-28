@@ -62,7 +62,7 @@ spec:
               mountPath: /app/prisma
           resources:
             requests:
-              memory: 96Mi
+              memory: 128Mi
             limits:
               memory: 512Mi
         - name: frontend
