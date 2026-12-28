@@ -1,0 +1,22 @@
+namespace: coroot
+resources:
+  - namespace.yaml
+  - password.yaml
+  - pushsecret.yaml
+  - externalsecret.yaml
+  - coroot.yaml
+  - httproute.yaml
+helmCharts:
+  - name: coroot-operator
+    repo: https://coroot.github.io/helm-charts
+    version: 0.11.0
+    releaseName: coroot-operator
+    namespace: coroot
+    valuesFile: operator-values.yaml
+patches:
+  - target:
+      kind: CustomResourceDefinition
+    patch: |-
+      - op: add
+        path: /metadata/annotations/argocd.argoproj.io~1sync-options
+        value: ServerSideApply=true
