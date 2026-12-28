@@ -3,6 +3,7 @@ resources:
   - externalsecret.yaml
   - middleware.yaml
   - httproute.yaml
+  - vmpodscrape.yaml
 helmCharts:
   - name: traefik
     repo: https://traefik.github.io/charts

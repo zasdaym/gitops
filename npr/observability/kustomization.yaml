@@ -5,6 +5,7 @@ resources:
   - vlcluster.yaml
   - vmagent.yaml
   - node-exporter-scrape.yaml
+  - cadvisor-scrape.yaml
   - vlagent.yaml
 helmCharts:
   - name: victoria-metrics-operator

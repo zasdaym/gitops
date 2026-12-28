@@ -40,6 +40,10 @@ spec:
           mountPath: /var/lib/grafana/dashboards/victoriametrics-cluster
         - name: dashboard-victorialogs-cluster
           mountPath: /var/lib/grafana/dashboards/victorialogs-cluster
+        - name: dashboard-kubernetes
+          mountPath: /var/lib/grafana/dashboards/kubernetes
+        - name: dashboard-traefik
+          mountPath: /var/lib/grafana/dashboards/traefik
         resources:
           requests:
             memory: 128Mi
@@ -61,3 +65,9 @@ spec:
       - name: dashboard-victorialogs-cluster
         configMap:
           name: grafana-dashboard-victorialogs-cluster
+      - name: dashboard-kubernetes
+        configMap:
+          name: grafana-dashboard-kubernetes
+      - name: dashboard-traefik
+        configMap:
+          name: grafana-dashboard-traefik

@@ -8,8 +8,9 @@ spec:
   scrapeInterval: 30s
   scrapeTimeout: 10s
   nodeScrapeSelector:
-    matchLabels:
-      monitoring.zasda.id/scrape: node-exporter
+    matchExpressions:
+      - key: monitoring.zasda.id/scrape
+        operator: Exists
   remoteWrite:
     - url: http://vminsert-victoriametrics.observability.svc.cluster.local:8480/insert/0/prometheus/api/v1/write
   resources:
