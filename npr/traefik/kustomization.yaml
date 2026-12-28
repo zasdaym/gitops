@@ -1,5 +1,6 @@
 resources:
   - namespace.yaml
+  - externalsecret.yaml
   - middleware.yaml
   - httproute.yaml
 helmCharts:
