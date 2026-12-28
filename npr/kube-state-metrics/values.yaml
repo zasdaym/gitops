@@ -5,3 +5,9 @@ podAnnotations:
 resources:
   requests:
     memory: 64Mi
+metricLabelsAllowlist:
+  - namespaces=[kubernetes.io/metadata.name]
+  - deployments=[app.kubernetes.io/name]
+  - statefulsets=[app.kubernetes.io/name]
+  - daemonsets=[app.kubernetes.io/name]
+  - networkpolicies=[app.kubernetes.io/name]
