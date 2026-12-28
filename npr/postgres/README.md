@@ -9,7 +9,8 @@ ExternalSecret reads the password into the `postgres` Kubernetes Secret. It requ
 before syncing. Postgres consumes only this provider-backed Secret.
 
 The `aws-ssm` store uses an IAM user that can read and write parameters under
-`/npr/` in `ap-southeast-3`. Values are stored as `SecureString`.
+`/npr/` in `ap-southeast-3`. Values are stored as plain `String`
+parameters, so reading them never uses KMS.
 
 For an existing database, keep its current password in Parameter Store before syncing.
 Generating a password does not change the password in an initialized database.
