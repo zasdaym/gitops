@@ -21,9 +21,9 @@ spec:
               name: http
           resources:
             requests:
-              memory: 512Mi
+              memory: 32Mi
             limits:
-              memory: 512Mi
+              memory: 128Mi
           volumeMounts:
             - name: webroot
               mountPath: /srv

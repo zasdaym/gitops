@@ -13,6 +13,6 @@ spec:
         - --port=9898
         resources:
           limits:
-            memory: 128Mi
+            memory: 64Mi
           requests:
-            memory: 128Mi
+            memory: 32Mi

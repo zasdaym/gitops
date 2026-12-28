@@ -10,17 +10,17 @@ spec:
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
+        memory: 32Mi
       limits:
-        memory: 1Gi
+        memory: 256Mi
   vlselect:
     replicaCount: 1
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
+        memory: 32Mi
       limits:
-        memory: 1Gi
+        memory: 512Mi
   vlstorage:
     replicaCount: 1
     retentionPeriod: 7d
@@ -36,6 +36,6 @@ spec:
     resources:
       requests:
         cpu: 10m
-        memory: 256Mi
+        memory: 128Mi
       limits:
-        memory: 1Gi
+        memory: 512Mi

@@ -33,4 +33,6 @@ spec:
         name: redis
         resources:
           requests:
-            memory: 256Mi
+            memory: 32Mi
+          limits:
+            memory: 128Mi
