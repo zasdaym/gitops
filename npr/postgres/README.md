@@ -1,20 +1,18 @@
 # Postgres credentials
 
 The Password generator supplies a random 32-character password to PushSecret.
-PushSecret creates `/postgres/POSTGRES_PASSWORD` in Infisical only if it is
+PushSecret creates `/npr/postgres/POSTGRES_PASSWORD` in AWS Parameter Store only if it is
 missing. It preserves existing values and leaves the remote secret in place
 when PushSecret is deleted.
 
-ExternalSecret reads the password and all other values under `/postgres` into
-the `postgres` Kubernetes Secret. It requires `POSTGRES_PASSWORD` to exist
+ExternalSecret reads the password into the `postgres` Kubernetes Secret. It requires `POSTGRES_PASSWORD` to exist
 before syncing. Postgres consumes only this provider-backed Secret.
 
-The `/postgres` folder must exist in the configured Infisical environment.
-The store's machine identity needs permission to read the project and secrets
-and create secrets in that folder.
+The `aws-ssm` store uses an IAM user that can read and write parameters under
+`/npr/` in `ap-southeast-3`. Values are stored as `SecureString`.
 
-For an existing database, keep its current password in Infisical before syncing.
+For an existing database, keep its current password in Parameter Store before syncing.
 Generating a password does not change the password in an initialized database.
 
 ExternalSecret owns the Kubernetes Secret, so deleting ExternalSecret also
-deletes that Secret. The Infisical value remains available for recovery.
+deletes that Secret. The Parameter Store value remains available for recovery.
