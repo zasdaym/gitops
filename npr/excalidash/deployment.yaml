@@ -9,43 +9,25 @@ spec:
   template:
     spec:
       initContainers:
-        - name: db-init
-          image: postgres:17.12
-          env:
-            - name: PGHOST
-              value: postgres.postgres.svc
-            - name: PGUSER
-              value: postgres
-            - name: PGDATABASE
-              value: postgres
-            - name: PGPASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: excalidash
-                  key: pgpassword
+        - name: data-permissions
+          image: zimengxiong/excalidash-backend:0.8.0
+          securityContext:
+            runAsUser: 0
           command:
-            - sh
-            - -c
-            - |
-              set -e
-              until pg_isready; do sleep 2; done
-              if psql -tAc "SELECT 1 FROM pg_database WHERE datname='excalidash'" | grep -q 1; then
-                echo "database excalidash already exists"
-              else
-                createdb --template=template0 excalidash
-                echo "database excalidash created"
-              fi
+            - chown
+            - "1001:1001"
+            - /data
+          volumeMounts:
+            - name: data
+              mountPath: /data
       containers:
         - name: backend
           image: zimengxiong/excalidash-backend:0.8.0
           env:
             - name: DATABASE_PROVIDER
-              value: postgresql
+              value: sqlite
             - name: DATABASE_URL
-              valueFrom:
-                secretKeyRef:
-                  name: excalidash
-                  key: DATABASE_URL
+              value: file:/app/prisma/dev.db
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
@@ -75,6 +57,9 @@ spec:
             httpGet:
               path: /health
               port: backend
+          volumeMounts:
+            - name: data
+              mountPath: /app/prisma
           resources:
             requests:
               memory: 256Mi
@@ -97,3 +82,8 @@ spec:
               memory: 64Mi
             limits:
               memory: 64Mi
+      volumes:
+        - name: data
+          hostPath:
+            path: /srv/excalidash/data
+            type: DirectoryOrCreate
