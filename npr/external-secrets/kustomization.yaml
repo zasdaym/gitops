@@ -1,7 +1,6 @@
 namespace: external-secrets
 resources:
   - namespace.yaml
-  - clustersecretstore.yaml
   - clustersecretstore-aws-ssm.yaml
 helmCharts:
   - name: external-secrets
