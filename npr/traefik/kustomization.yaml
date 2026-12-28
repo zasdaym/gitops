@@ -1,5 +1,7 @@
 resources:
   - namespace.yaml
+  - middleware.yaml
+  - httproute.yaml
 helmCharts:
   - name: traefik
     repo: https://traefik.github.io/charts
